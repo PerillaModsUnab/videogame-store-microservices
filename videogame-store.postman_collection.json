@@ -1,0 +1,422 @@
+{
+  "info": {
+    "name": "Videogame Store — Microservicios UNAB",
+    "description": "Colección de pruebas para la arquitectura de microservicios de la Fase 2 del taller.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Checks",
+      "item": [
+        {
+          "name": "Gateway Agregado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["health"]
+            },
+            "description": "Demuestra el patrón Health Check Engine, donde el API Gateway consulta el estado de todos los microservicios downstream para reportar una vista global."
+          }
+        },
+        {
+          "name": "Catalog Directo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["health"]
+            },
+            "description": "Health check individual del microservicio de catálogo."
+          }
+        },
+        {
+          "name": "Inventory Directo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3002/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3002",
+              "path": ["health"]
+            },
+            "description": "Health check individual del microservicio de inventario."
+          }
+        },
+        {
+          "name": "Order Directo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3003/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3003",
+              "path": ["health"]
+            },
+            "description": "Health check individual del microservicio de órdenes."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Catálogo",
+      "item": [
+        {
+          "name": "Listar todos los productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/catalog/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["catalog", "products"]
+            },
+            "description": "Demuestra el patrón API Gateway enrutando la petición sin requerir auth, hacia el catalog-service el cual usa el patrón Database per Service."
+          }
+        },
+        {
+          "name": "Detalle de producto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/catalog/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["catalog", "products", "1"]
+            },
+            "description": "Obtiene los detalles de un producto específico."
+          }
+        },
+        {
+          "name": "Buscar producto (q=mario)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/catalog/search?q=mario",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["catalog", "search"],
+              "query": [
+                { "key": "q", "value": "mario" }
+              ]
+            },
+            "description": "Búsqueda de productos por título."
+          }
+        },
+        {
+          "name": "Buscar producto (console=PS5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/catalog/search?console=PlayStation 5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["catalog", "search"],
+              "query": [
+                { "key": "console", "value": "PlayStation 5" }
+              ]
+            },
+            "description": "Búsqueda de productos filtrando por consola."
+          }
+        },
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "videogame2025" },
+              { "key": "x-admin", "value": "true" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Elden Ring\",\n  \"console\": \"PS5\",\n  \"genre\": \"RPG\",\n  \"price\": 219900,\n  \"type\": \"physical\",\n  \"stock\": 5\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/catalog/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["catalog", "products"]
+            },
+            "description": "Demuestra la validación de seguridad (API Gateway pide x-api-key, Catalog pide x-admin) y persistencia en base de datos independiente."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Inventario",
+      "item": [
+        {
+          "name": "Stock total de producto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/inventory/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["inventory", "1"]
+            },
+            "description": "Muestra el stock total de un producto consultando la base de datos independiente del inventory-service."
+          }
+        },
+        {
+          "name": "Inventario por sede (tienda-norte)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/inventory/sede/tienda-norte",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["inventory", "sede", "tienda-norte"]
+            },
+            "description": "Consulta el inventario de una sede específica."
+          }
+        },
+        {
+          "name": "Productos con bajo stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/inventory/low-stock",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["inventory", "low-stock"]
+            },
+            "description": "Devuelve productos con stock disponible menor a 3."
+          }
+        },
+        {
+          "name": "Actualizar stock de sede",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "x-api-key", "value": "videogame2025" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sede\": \"tienda-norte\",\n  \"quantity\": 5,\n  \"operation\": \"add\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/inventory/1/stock",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["inventory", "1", "stock"]
+            },
+            "description": "Actualiza de manera manual el stock, requiriendo autenticación por API Gateway."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Órdenes (flujo principal)",
+      "item": [
+        {
+          "name": "Crear orden con stock disponible",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "videogame2025" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"product_id\": 1,\n  \"sede\": \"tienda-norte\",\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders"]
+            },
+            "description": "Patrón Chained Microservice: El order-service recibe la orden, y de manera sincrónica consulta Catalog (precio) e Inventory (stock) antes de confirmar y descontar."
+          }
+        },
+        {
+          "name": "Crear orden sin stock (debe fallar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "videogame2025" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"product_id\": 1,\n  \"sede\": \"tienda-norte\",\n  \"quantity\": 9999\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders"]
+            },
+            "description": "Demuestra la validación inter-servicio: falla de forma controlada porque la petición GET a Inventory arroja que no hay suficiente stock disponible."
+          }
+        },
+        {
+          "name": "Detalle de orden",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/orders/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders", "1"]
+            },
+            "description": "Consulta el detalle de una orden creada."
+          }
+        },
+        {
+          "name": "Órdenes de un usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/orders/user/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders", "user", "1"]
+            },
+            "description": "Consulta las órdenes asociadas a un ID de usuario."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Pagos — Circuit Breaker simulado",
+      "item": [
+        {
+          "name": "Pago exitoso (tarjeta par)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "videogame2025" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"card_number\": \"4242424242424242\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/orders/1/pay",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders", "1", "pay"]
+            },
+            "description": "Simulación de llamada a pasarela de pagos exitosa (condicionada por número par)."
+          }
+        },
+        {
+          "name": "Pago fallido (tarjeta impar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "videogame2025" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"card_number\": \"4242424242424241\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/orders/1/pay",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders", "1", "pay"]
+            },
+            "description": "Simula un error o time-out en la pasarela externa (Circuit Breaker se activa virtualmente) resultando en un pago fallido."
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Test del Mono",
+      "item": [
+        {
+          "name": "Petición sin auth en endpoint protegido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"product_id\": 1,\n  \"sede\": \"tienda-norte\",\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["orders"]
+            },
+            "description": "El API Gateway rechaza la petición con un 401 Unauthorized sin llegar al servicio de órdenes."
+          }
+        },
+        {
+          "name": "Producto inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/catalog/products/9999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["catalog", "products", "9999"]
+            },
+            "description": "Demuestra la propagación del error 404 estructurado desde el catalog-service hacia el cliente a través del API Gateway."
+          }
+        }
+      ]
+    }
+  ]
+}

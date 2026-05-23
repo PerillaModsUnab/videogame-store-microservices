@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - CATALOG_SERVICE_URL=http://catalog-service:3001
+      - INVENTORY_SERVICE_URL=http://inventory-service:3002
+      - ORDER_SERVICE_URL=http://order-service:3003
+    networks:
+      - videogame-net
+    depends_on:
+      - catalog-service
+      - inventory-service
+      - order-service
+
+  catalog-service:
+    build: ./catalog-service
+    container_name: catalog-service
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    networks:
+      - videogame-net
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: inventory-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+    networks:
+      - videogame-net
+
+  order-service:
+    build: ./order-service
+    container_name: order-service
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - CATALOG_SERVICE_URL=http://catalog-service:3001
+      - INVENTORY_SERVICE_URL=http://inventory-service:3002
+    networks:
+      - videogame-net
+    depends_on:
+      - catalog-service
+      - inventory-service
+
+networks:
+  videogame-net:
+    name: videogame-net
+    driver: bridge
